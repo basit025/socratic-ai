@@ -146,7 +146,6 @@ const NAV = [
   { href: "#product", label: "Product" },
   { href: "#ustaad", label: "Ustaad AI" },
   { href: "#how", label: "How it works" },
-  { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -210,41 +209,12 @@ const USTAAD = [
   { icon: Mic, title: "Viva on their own work", body: "After submitting, a short timed viva about the student's own code or answer." },
 ];
 
-const PLANS = [
-  {
-    name: "Pilot",
-    price: "Free",
-    per: "for one semester",
-    body: "Try it with real classes before deciding anything.",
-    points: ["Up to 3 courses", "Every feature, including Ustaad and the viva", "We help set up your first course", "A short training session for your teachers"],
-    cta: "Book a pilot",
-    featured: true,
-  },
-  {
-    name: "Department",
-    price: "Per student",
-    per: "per semester",
-    body: "For a department that runs its courses on Socratic AI.",
-    points: ["Unlimited courses and teachers", "All labs, quizzes, vivas and the AI tutor", "Gradebook exports for your records", "Priority support"],
-    cta: "Talk to us",
-  },
-  {
-    name: "Institution",
-    price: "Custom",
-    per: "for the whole campus",
-    body: "For universities and colleges rolling out across departments.",
-    points: ["Every department on one platform", "Onboarding for each department", "A named contact for your team", "Connection to your LMS (on our roadmap)"],
-    cta: "Talk to us",
-  },
-];
-
 const FAQ = [
   { q: "Does Socratic AI detect AI-written work?", a: "No, on purpose. AI-text detectors are unreliable and punish honest students. Instead, the platform records how the work was made and Ustaad asks the student about it in a short viva. Understanding is what earns the marks." },
   { q: "Will Ustaad just give students the answers?", a: "No. In graded work Ustaad gives hints and asks questions; it never writes the student's code or answer. On lectures it explains concepts freely, because that's studying, not marking. During a timed quiz it's switched off." },
   { q: "Is there a webcam or microphone?", a: "No. Nothing watches the student. The teacher sees the work itself: edits, runs, time away from the page and the viva answers." },
   { q: "Does it work on phones?", a: "Yes. Students can read lectures, take quizzes, write answers and chat with Ustaad on a phone. Coding labs work best on a laptop or lab computer, with nothing to install." },
   { q: "Who decides the final mark?", a: "Always the teacher. The platform suggests a mark from hidden tests and the viva, and flags things worth a look in plain words. Flags are evidence, never verdicts." },
-  { q: "What does it cost?", a: "A pilot is free for one semester. After that, pricing is per student per semester, set with each department. Tell us about your institution and we'll send a quote." },
   { q: "Can we try it right now?", a: "Yes. \"Try as student\" or \"Try as teacher\" opens the platform in a couple of seconds, with courses, lectures, labs, quizzes and marks already set up." },
 ];
 
@@ -578,31 +548,6 @@ export function Landing() {
               <li className="flex items-center gap-1.5"><ShieldCheck className="size-5 text-done" aria-hidden /> No webcam or microphone</li>
               <li className="flex items-center gap-1.5"><Flag className="size-5 text-attention" aria-hidden /> Flags are evidence, never verdicts</li>
               <li className="flex items-center gap-1.5"><Smartphone className="size-5 text-action" aria-hidden /> Works over mobile data</li>
-            </ul>
-          </div>
-        </section>
-
-        {/* ---------------- pricing */}
-        <section id="pricing" className="scroll-mt-16 border-t border-line bg-surface py-20 sm:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <SectionHead eyebrow="Pricing" title="Start with a free pilot" body="Try Socratic AI with real classes for a semester. Decide after you've seen it work." />
-            <ul className="mt-12 grid gap-6 lg:grid-cols-3">
-              {PLANS.map((p) => (
-                <li key={p.name} className={cx("relative flex flex-col rounded-2xl border p-6 sm:p-8", p.featured ? "border-action bg-surface shadow-[0_20px_50px_-20px_rgba(29,78,216,0.45)] ring-1 ring-action" : "border-line bg-canvas")}>
-                  {p.featured && <span className="absolute -top-3 left-6 rounded-full bg-action px-3 py-1 text-xs font-semibold text-white">Start here</span>}
-                  <h3 className="text-lg font-semibold">{p.name}</h3>
-                  <p className="mt-3 flex items-baseline gap-2"><span className="text-3xl font-bold tracking-tight">{p.price}</span><span className="text-ink-3">{p.per}</span></p>
-                  <p className="mt-2 text-ink-2">{p.body}</p>
-                  <ul className="mt-6 flex-1 space-y-3">
-                    {p.points.map((x) => (
-                      <li key={x} className="flex gap-2.5 text-[15px] text-ink-2"><Check className="mt-0.5 size-4 shrink-0 text-done" aria-hidden /> {x}</li>
-                    ))}
-                  </ul>
-                  <a href="#pilot" className={cx("mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 font-semibold", p.featured ? "bg-action text-white hover:bg-action-hover" : "border border-line-strong bg-surface hover:border-action hover:text-action")}>
-                    {p.cta} <ArrowRight className="size-4" aria-hidden />
-                  </a>
-                </li>
-              ))}
             </ul>
           </div>
         </section>
